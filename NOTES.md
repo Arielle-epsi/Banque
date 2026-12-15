@@ -109,3 +109,94 @@ Résultat :
 Sophie Durand, adresse inconnue
 
 Le programme s'exécute maintenant sans erreur.
+
+# TP 02 - Le compte qui dit non
+
+## Étape 1 - Encapsulation
+
+Les champs de AdressePostale et Titulaire sont privés et final.
+Des constructeurs permettent d'initialiser les objets.
+Des accesseurs get permettent de lire les informations.
+Aucun setter n'est utilisé.
+
+## Étape 2 - Validation du titulaire
+
+Le constructeur de Titulaire refuse un nom null ou vide.
+Il lance IllegalArgumentException avec le message :
+nom obligatoire
+
+## Étape 3 - Adaptation de Main
+
+Main a été adapté pour utiliser les constructeurs et les accesseurs.
+Les anciens exemples qui modifiaient directement les champs ont été retirés.
+Les erreurs de compilation rencontrées concernaient notamment
+l'accès à des champs privés et l'utilisation des constructeurs.
+
+Résultat : Main compile et affiche les quatre titulaires correctement.
+
+## Étapes 4 à 8 - Constructeurs de Compte
+
+La classe Compte possède les champs numero, titulaire et solde.
+Le constructeur à deux paramètres délègue au constructeur à trois paramètres
+avec un solde initial de 0.0 grâce à this(numero, titulaire, 0.0).
+
+Après l'ajout du constructeur à deux paramètres, l'appel new Compte()
+ne compile plus car aucun constructeur sans argument n'existe.
+Après l'ajout du constructeur à trois paramètres, le même appel reste invalide :
+les deux constructeurs exigent des arguments.
+
+Le fichier temporaire TestCompte.java a été supprimé.
+
+## Étapes 11 à 13 - Validation et encapsulation du compte
+
+Le constructeur refuse :
+- un numéro null ou vide ;
+- un titulaire null ;
+- un solde initial négatif.
+
+Les champs de Compte sont privés.
+numero et titulaire sont final.
+Les méthodes getNumero(), getTitulaire() et getSolde()
+permettent de consulter les informations.
+Aucun setter pour le solde n'est fourni.
+
+La méthode deposer(montant) refuse les montants inférieurs ou égaux à zéro.
+
+## Étape 14 - Retrait négatif
+
+Dans la première version, retirer() refusait uniquement
+un montant supérieur au solde.
+Un retrait de -20 sur un compte à 100.0 augmentait donc le solde à 120.0.
+
+Correction :
+retirer() refuse maintenant les montants inférieurs ou égaux à zéro,
+ainsi que les retraits supérieurs au solde.
+
+## Étape 15 - Exceptions
+
+Test avec l'argument negatif :
+
+Exception in thread "main" java.lang.IllegalArgumentException: montant du retrait invalide
+    at org.sebsy.banque.modele.Compte.retirer(Compte.java:50)
+    at org.sebsy.banque.app.Refus.main(Refus.java:18)
+
+Test avec l'argument solde :
+
+Exception in thread "main" java.lang.IllegalArgumentException: solde initial negatif
+    at org.sebsy.banque.modele.Compte.<init>(Compte.java:21)
+    at org.sebsy.banque.app.Refus.main(Refus.java:32)
+
+Explication :
+Les lignes commençant par at indiquent les endroits
+où l'exception a été déclenchée et où elle s'est propagée.
+<init> désigne le constructeur de la classe Compte.
+
+## Étape 17 - Affichage du compte
+
+La méthode toString() est redéfinie avec l'annotation @Override.
+Elle affiche le numéro, le solde et la devise EUR.
+
+Résultat vérifié :
+
+FR-001 : 150.0 EUR
+

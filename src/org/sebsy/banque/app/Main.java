@@ -6,70 +6,33 @@ import org.sebsy.banque.modele.Titulaire;
 public class Main {
 
     public static void afficher(Titulaire t) {
+        AdressePostale a = t.getAdresse();
 
-        if (t.adresse == null) {
-            System.out.println(t.prenom + " " + t.nom + ", adresse inconnue");
+        if (a == null) {
+            System.out.println(t.getPrenom() + " " + t.getNom()
+                    + ", adresse inconnue");
         } else {
-            System.out.println(
-                t.prenom + " " + t.nom + ", " +
-                t.adresse.numero + " " + t.adresse.rue + " " +
-                t.adresse.codePostal + " " + t.adresse.ville
-            );
+            System.out.println(t.getPrenom() + " " + t.getNom() + ", "
+                    + a.getNumero() + " " + a.getRue() + " "
+                    + a.getCodePostal() + " " + a.getVille());
         }
     }
 
     public static void main(String[] args) {
+        AdressePostale adresse1 =
+                new AdressePostale(12, "rue Racine", "44000", "Nantes");
 
-        AdressePostale adresse1 = new AdressePostale();
-        adresse1.numero = 12;
-        adresse1.rue = "rue Racine";
-        adresse1.codePostal = "44000";
-        adresse1.ville = "Nantes";
+        AdressePostale adresse2 =
+                new AdressePostale(5, "rue Victor Hugo", "75000", "Paris");
 
-        AdressePostale adresse2 = new AdressePostale();
-        adresse2.numero = 5;
-        adresse2.rue = "rue Victor Hugo";
-        adresse2.codePostal = "75000";
-        adresse2.ville = "Paris";
-
-        Titulaire t1 = new Titulaire();
-        t1.nom = "Diallo";
-        t1.prenom = "Awa";
-        t1.adresse = adresse1;
-
-        Titulaire t2 = new Titulaire();
-        t2.nom = "Martin";
-        t2.prenom = "Paul";
-        t2.adresse = adresse2;
-
-        Titulaire t3 = new Titulaire();
-        t3.nom = "Dupont";
-        t3.prenom = "Marie";
-        t3.adresse = adresse2;
+        Titulaire t1 = new Titulaire("Diallo", "Awa", adresse1);
+        Titulaire t2 = new Titulaire("Martin", "Paul", adresse2);
+        Titulaire t3 = new Titulaire("Dupont", "Marie", adresse2);
+        Titulaire t5 = new Titulaire("Durand", "Sophie", null);
 
         afficher(t1);
         afficher(t2);
         afficher(t3);
-
-        Titulaire alias = t1;
-        alias.prenom = "Fatou";
-        System.out.println(t1.prenom);
-
-        t2.adresse.rue = "avenue de la République";
-        afficher(t3);
-
-        Titulaire quatrieme = new Titulaire();
-        quatrieme.nom = "Diallo";
-        quatrieme.prenom = "Fatou";
-        quatrieme.adresse = adresse1;
-
-        System.out.println(alias == t1);
-        System.out.println(t1 == quatrieme);
-
-        Titulaire cinquieme = new Titulaire();
-        cinquieme.nom = "Durand";
-        cinquieme.prenom = "Sophie";
-
-        afficher(cinquieme);
+        afficher(t5);
     }
 }
