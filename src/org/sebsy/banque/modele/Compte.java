@@ -2,6 +2,8 @@ package org.sebsy.banque.modele;
 
 public class Compte {
 
+    private static int nbComptes = 0;
+
     private final String numero;
     private final Titulaire titulaire;
     private double solde;
@@ -24,6 +26,13 @@ public class Compte {
         this.numero = numero;
         this.titulaire = titulaire;
         this.solde = soldeInitial;
+
+        // On compte uniquement les comptes correctement créés.
+        nbComptes++;
+    }
+
+    public static int getNbComptes() {
+        return nbComptes;
     }
 
     public String getNumero() {

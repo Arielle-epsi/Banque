@@ -200,3 +200,49 @@ Résultat vérifié :
 
 FR-001 : 150.0 EUR
 
+
+# TP 02 - Partie avancée
+
+## Étapes 9 et 10 - Ordre des constructeurs
+
+L'appel this(...) doit obligatoirement être la première instruction
+d'un constructeur. Une instruction d'affichage ou l'accès à solde
+avant cet appel provoque une erreur de compilation.
+
+## Étape 16 - Affichage par défaut
+
+Sans redéfinition de toString(), Java affiche le nom de la classe
+et une représentation de l'objet, par exemple :
+org.sebsy.banque.modele.Compte@6b95977
+
+## Étape 18 - Compteur static
+
+Un attribut static est partagé par toutes les instances de la classe.
+Le compteur nbComptes est incrémenté uniquement après validation
+des données du compte.
+
+## Étape 19 - Trois comptes
+
+Résultat :
+
+FR-001 : 130.0 EUR
+FR-002 : 250.0 EUR
+FR-003 : 320.0 EUR
+3 comptes créés
+
+Chaque compte reçoit un dépôt et un retrait.
+
+## Étapes 20 à 23 - Passage par valeur
+
+Résultat :
+
+FR-001 : 150.0 EUR
+FR-001 : 150.0 EUR
+FR-001 : 150.0 EUR
+2 comptes créés
+
+crediter modifie l'objet partagé et son solde.
+remplacer change uniquement la copie locale de la référence.
+vider met uniquement la référence locale à null.
+La variable c de main continue donc de désigner le compte FR-001.
+
